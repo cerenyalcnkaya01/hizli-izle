@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Hızlı İzle – 10 Saniyede Video",
+  "version": "1.6.0",
+  "description": "Uzun videoları 16x hıza kadar oynatır, 10 saniyelik görsel özete veya yazılı özete dönüştürür.",
+  "permissions": ["activeTab", "scripting", "storage", "contextMenus", "tabCapture"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "options.html",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Hızlı İzle"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js", "autopilot.js"],
+      "css": ["overlay.css"],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ]
+}

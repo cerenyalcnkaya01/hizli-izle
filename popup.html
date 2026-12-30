@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { width: 280px; margin: 0; padding: 14px; font: 13px/1.4 system-ui, sans-serif; background: #12161c; color: #e8ebf0; }
+    h1 { font-size: 15px; margin: 0 0 4px; }
+    #status { font-size: 12px; opacity: .7; margin-bottom: 12px; }
+    h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; opacity: .6; margin: 14px 0 6px; }
+    .rates { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+    button { border: 0; border-radius: 6px; padding: 7px 0; background: #222a35; color: #e8ebf0; cursor: pointer; font-size: 13px; }
+    button:hover { background: #2f3a49; }
+    button.on { background: #4f8cff; color: #fff; }
+    button:disabled { opacity: .5; cursor: default; }
+    label { display: flex; justify-content: space-between; align-items: center; margin: 6px 0; }
+    select { background: #222a35; color: #e8ebf0; border: 0; border-radius: 6px; padding: 4px 6px; }
+    .wide { width: 100%; margin-top: 8px; background: #4f8cff; color: #fff; font-weight: 600; padding: 9px 0; }
+    #info, .sub { font-size: 12px; opacity: .65; margin-top: 6px; min-height: 16px; }
+    a { color: #7aa7ff; }
+    .sw input { width: 34px; height: 18px; accent-color: #2e9d5b; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Hızlı İzle</h1>
+  <div id="status">Video aranıyor…</div>
+
+  <h2>Oynatma hızı</h2>
+  <div class="rates">
+    <button data-rate="1">1x</button>
+    <button data-rate="2">2x</button>
+    <button data-rate="4">4x</button>
+    <button data-rate="8">8x</button>
+    <button data-rate="16">16x</button>
+  </div>
+
+  <h2>Hızlı özet</h2>
+  <label>Özet süresi
+    <select id="seconds">
+      <option value="10" selected>10 saniye</option>
+      <option value="20">20 saniye</option>
+      <option value="30">30 saniye</option>
+      <option value="60">1 dakika</option>
+    </select>
+  </label>
+  <label>Kare sayısı
+    <select id="frames">
+      <option value="60">60 (hızlı)</option>
+      <option value="120" selected>120</option>
+      <option value="240">240</option>
+      <option value="360">360 (detaylı)</option>
+    </select>
+  </label>
+  <div id="info"></div>
+  <button id="go" class="wide">Özeti oluştur</button>
+
+  <h2>Yazılı özet</h2>
+  <button id="text" class="wide">Yazılı özet oluştur</button>
+  <div class="sub">Altyazı varsa anında; yoksa video baştan sona dinlenip yazıya dökülür. <a href="#" id="opts">Ayarlar</a></div>
+
+  <h2>Otomatik mod</h2>
+  <label class="sw">Devam, sorular ve sonraki video
+    <input type="checkbox" id="auto">
+  </label>
+  <label class="sw">Soruları yapay zekâyla cevapla
+    <input type="checkbox" id="autoAI">
+  </label>
+  <div class="sub">Video en az %90'ı oynatılıp gerçekten bitince sonrakine geçer. Yapay zekâ için Ayarlar'daki özet anahtarı kullanılır.</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

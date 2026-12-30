@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Hızlı İzle – Ayarlar</title>
+  <style>
+    body { max-width: 620px; margin: 32px auto; padding: 0 16px; font: 14px/1.5 system-ui, sans-serif; background: #12161c; color: #e8ebf0; }
+    h1 { font-size: 20px; }
+    fieldset { border: 1px solid #2a313c; border-radius: 10px; padding: 14px 16px; margin: 0 0 18px; }
+    legend { padding: 0 6px; font-weight: 600; }
+    label { display: block; margin: 10px 0 4px; font-size: 13px; opacity: .85; }
+    input, select { width: 100%; box-sizing: border-box; padding: 8px 10px; border-radius: 6px; border: 1px solid #2a313c; background: #1a2029; color: #e8ebf0; font: inherit; }
+    input[type=checkbox] { width: auto; margin-right: 8px; }
+    .row { display: flex; align-items: center; margin-top: 12px; }
+    .help { font-size: 12px; opacity: .6; margin-top: 4px; }
+    button { border: 0; border-radius: 8px; padding: 10px 18px; background: #4f8cff; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+    #saved { margin-left: 12px; opacity: .8; }
+    a { color: #7aa7ff; }
+  </style>
+</head>
+<body>
+  <h1>Hızlı İzle – Yazılı özet ayarları</h1>
+
+  <fieldset>
+    <legend>Ses → yazı (transkripsiyon)</legend>
+    <label>Sağlayıcı</label>
+    <select id="sttProvider">
+      <option value="gemini">Google Gemini (ücretsiz katman)</option>
+      <option value="openai">OpenAI uyumlu Whisper (Groq, OpenAI, yerel sunucu)</option>
+    </select>
+    <label>API adresi</label>
+    <input id="sttBase">
+    <div class="help">Gemini: https://generativelanguage.googleapis.com/v1beta · Groq: https://api.groq.com/openai/v1 · Yerel Whisper: http://localhost:8000/v1</div>
+    <label>API anahtarı</label>
+    <input id="sttKey" type="password">
+    <div class="help" id="sttKeyHelp"></div>
+    <label>Model</label>
+    <input id="sttModel">
+    <label>Konuşma dili</label>
+    <select id="sttLang">
+      <option value="tr">Türkçe</option>
+      <option value="en">İngilizce</option>
+      <option value="auto">Otomatik algıla</option>
+    </select>
+  </fieldset>
+
+  <fieldset>
+    <legend>Özet (yapay zekâ)</legend>
+    <label>Sağlayıcı</label>
+    <select id="llmProvider">
+      <option value="gemini">Google Gemini (ücretsiz katman)</option>
+      <option value="anthropic">Anthropic (Claude)</option>
+      <option value="openai">OpenAI uyumlu (OpenAI, Groq, Ollama, LM Studio…)</option>
+    </select>
+    <label>API adresi</label>
+    <input id="llmBase">
+    <div class="help">Gemini: https://generativelanguage.googleapis.com/v1beta · Anthropic: https://api.anthropic.com · Ollama: http://localhost:11434/v1</div>
+    <label>API anahtarı</label>
+    <input id="llmKey" type="password">
+    <div class="help">Gemini anahtarı: <a href="https://aistudio.google.com/apikey" target="_blank">aistudio.google.com/apikey</a> (ücretsiz). İki bölüm de Gemini ise anahtarı sadece buraya girmeniz yeterli.</div>
+    <label>Model</label>
+    <input id="llmModel">
+    <label>Özet dili</label>
+    <input id="outLang">
+  </fieldset>
+
+  <fieldset>
+    <legend>Dinleme</legend>
+    <label>Ses dinlenirken oynatma hızı</label>
+    <select id="listenRate">
+      <option value="1">1x (en doğru, en yavaş)</option>
+      <option value="1.5">1.5x</option>
+      <option value="2">2x (önerilen)</option>
+      <option value="3">3x (hızlı, hata artabilir)</option>
+    </select>
+    <div class="help">Altyazı yoksa video baştan sona bu hızda oynatılır: 1 saatlik video 2x'te ~30 dk sürer. Sesi duymak istemezseniz sekmeye sağ tıklayıp "Siteyi sessize al" deyin; kayıt etkilenmez.</div>
+    <div class="row"><input id="useCaptions" type="checkbox"><span>YouTube'da altyazı varsa önce onu kullan (anında sonuç)</span></div>
+  </fieldset>
+
+  <button id="save">Kaydet</button><span id="saved"></span>
+  <p class="help">Anahtarlar yalnızca bu tarayıcıda (chrome.storage.local) saklanır ve sadece yukarıdaki adreslere gönderilir.</p>
+
+  <script src="defaults.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
